@@ -1,0 +1,945 @@
+{
+  "model": "yolov8s-worldv2.pt",
+  "conf": 0.15,
+  "imgsz": 960,
+  "source": "../footage/31967865.mp4",
+  "source_fps": 30.0,
+  "frames_processed": 465,
+  "min_frames_to_count": 5,
+  "fps_inference_tracking": 9.740379369625819,
+  "fps_total_wall": 8.83923767370106,
+  "inference_tracking_seconds": 47.73941366699182,
+  "wall_seconds": 52.60634651600003,
+  "counts": {
+    "Danfo": 6,
+    "Keke": 10,
+    "Okada": 3,
+    "Car": 17,
+    "Truck": 7,
+    "Pedestrian": 49
+  },
+  "raw_detections": {
+    "Danfo": 350,
+    "Keke": 740,
+    "Okada": 249,
+    "Car": 2010,
+    "Truck": 408,
+    "Pedestrian": 3739
+  },
+  "tracks": [
+    {
+      "id": 1,
+      "class": "Truck",
+      "votes": {
+        "Truck": 218
+      },
+      "frames_seen": 218
+    },
+    {
+      "id": 2,
+      "class": "Danfo",
+      "votes": {
+        "Danfo": 35,
+        "Car": 2
+      },
+      "frames_seen": 37
+    },
+    {
+      "id": 3,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 52
+      },
+      "frames_seen": 52
+    },
+    {
+      "id": 4,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 65,
+        "Okada": 2
+      },
+      "frames_seen": 67
+    },
+    {
+      "id": 5,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 55
+      },
+      "frames_seen": 55
+    },
+    {
+      "id": 6,
+      "class": "Danfo",
+      "votes": {
+        "Keke": 25,
+        "Danfo": 61,
+        "Truck": 4
+      },
+      "frames_seen": 90
+    },
+    {
+      "id": 7,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 170
+      },
+      "frames_seen": 170
+    },
+    {
+      "id": 8,
+      "class": "Car",
+      "votes": {
+        "Car": 465
+      },
+      "frames_seen": 465
+    },
+    {
+      "id": 9,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 252
+      },
+      "frames_seen": 252
+    },
+    {
+      "id": 10,
+      "class": "Okada",
+      "votes": {
+        "Okada": 9
+      },
+      "frames_seen": 9
+    },
+    {
+      "id": 11,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 47
+      },
+      "frames_seen": 47
+    },
+    {
+      "id": 12,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 4
+      },
+      "frames_seen": 4
+    },
+    {
+      "id": 13,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 108
+      },
+      "frames_seen": 108
+    },
+    {
+      "id": 14,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 79
+      },
+      "frames_seen": 79
+    },
+    {
+      "id": 15,
+      "class": "Car",
+      "votes": {
+        "Car": 9
+      },
+      "frames_seen": 9
+    },
+    {
+      "id": 16,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 142
+      },
+      "frames_seen": 142
+    },
+    {
+      "id": 17,
+      "class": "Keke",
+      "votes": {
+        "Keke": 309,
+        "Car": 19,
+        "Truck": 35,
+        "Danfo": 35
+      },
+      "frames_seen": 398
+    },
+    {
+      "id": 18,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 122,
+        "Okada": 10
+      },
+      "frames_seen": 132
+    },
+    {
+      "id": 19,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 10
+      },
+      "frames_seen": 10
+    },
+    {
+      "id": 20,
+      "class": "Car",
+      "votes": {
+        "Car": 311
+      },
+      "frames_seen": 311
+    },
+    {
+      "id": 21,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 6
+      },
+      "frames_seen": 6
+    },
+    {
+      "id": 37,
+      "class": "Danfo",
+      "votes": {
+        "Danfo": 1
+      },
+      "frames_seen": 1
+    },
+    {
+      "id": 41,
+      "class": "Okada",
+      "votes": {
+        "Okada": 51,
+        "Pedestrian": 2
+      },
+      "frames_seen": 53
+    },
+    {
+      "id": 51,
+      "class": "Pedestrian",
+      "votes": {
+        "Okada": 7,
+        "Pedestrian": 109
+      },
+      "frames_seen": 116
+    },
+    {
+      "id": 77,
+      "class": "Car",
+      "votes": {
+        "Car": 121
+      },
+      "frames_seen": 121
+    },
+    {
+      "id": 80,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 6
+      },
+      "frames_seen": 6
+    },
+    {
+      "id": 90,
+      "class": "Truck",
+      "votes": {
+        "Truck": 17
+      },
+      "frames_seen": 17
+    },
+    {
+      "id": 96,
+      "class": "Car",
+      "votes": {
+        "Car": 20
+      },
+      "frames_seen": 20
+    },
+    {
+      "id": 106,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 67
+      },
+      "frames_seen": 67
+    },
+    {
+      "id": 111,
+      "class": "Car",
+      "votes": {
+        "Car": 16
+      },
+      "frames_seen": 16
+    },
+    {
+      "id": 125,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 73
+      },
+      "frames_seen": 73
+    },
+    {
+      "id": 137,
+      "class": "Car",
+      "votes": {
+        "Car": 29
+      },
+      "frames_seen": 29
+    },
+    {
+      "id": 141,
+      "class": "Car",
+      "votes": {
+        "Car": 40
+      },
+      "frames_seen": 40
+    },
+    {
+      "id": 142,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 107
+      },
+      "frames_seen": 107
+    },
+    {
+      "id": 153,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 41
+      },
+      "frames_seen": 41
+    },
+    {
+      "id": 155,
+      "class": "Keke",
+      "votes": {
+        "Danfo": 2,
+        "Keke": 9
+      },
+      "frames_seen": 11
+    },
+    {
+      "id": 159,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 1
+      },
+      "frames_seen": 1
+    },
+    {
+      "id": 165,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 4
+      },
+      "frames_seen": 4
+    },
+    {
+      "id": 167,
+      "class": "Car",
+      "votes": {
+        "Car": 38
+      },
+      "frames_seen": 38
+    },
+    {
+      "id": 172,
+      "class": "Danfo",
+      "votes": {
+        "Keke": 9,
+        "Danfo": 40,
+        "Car": 8,
+        "Truck": 1
+      },
+      "frames_seen": 58
+    },
+    {
+      "id": 173,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 9
+      },
+      "frames_seen": 9
+    },
+    {
+      "id": 180,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 20
+      },
+      "frames_seen": 20
+    },
+    {
+      "id": 186,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 13
+      },
+      "frames_seen": 13
+    },
+    {
+      "id": 189,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 202
+      },
+      "frames_seen": 202
+    },
+    {
+      "id": 206,
+      "class": "Car",
+      "votes": {
+        "Car": 1,
+        "Danfo": 1
+      },
+      "frames_seen": 2
+    },
+    {
+      "id": 224,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 143
+      },
+      "frames_seen": 143
+    },
+    {
+      "id": 233,
+      "class": "Truck",
+      "votes": {
+        "Truck": 15
+      },
+      "frames_seen": 15
+    },
+    {
+      "id": 240,
+      "class": "Keke",
+      "votes": {
+        "Danfo": 1,
+        "Keke": 2
+      },
+      "frames_seen": 3
+    },
+    {
+      "id": 244,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 104
+      },
+      "frames_seen": 104
+    },
+    {
+      "id": 250,
+      "class": "Car",
+      "votes": {
+        "Car": 150
+      },
+      "frames_seen": 150
+    },
+    {
+      "id": 254,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 93
+      },
+      "frames_seen": 93
+    },
+    {
+      "id": 258,
+      "class": "Car",
+      "votes": {
+        "Car": 66
+      },
+      "frames_seen": 66
+    },
+    {
+      "id": 261,
+      "class": "Car",
+      "votes": {
+        "Car": 15
+      },
+      "frames_seen": 15
+    },
+    {
+      "id": 264,
+      "class": "Car",
+      "votes": {
+        "Car": 247
+      },
+      "frames_seen": 247
+    },
+    {
+      "id": 267,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 19
+      },
+      "frames_seen": 19
+    },
+    {
+      "id": 283,
+      "class": "Car",
+      "votes": {
+        "Car": 256
+      },
+      "frames_seen": 256
+    },
+    {
+      "id": 290,
+      "class": "Car",
+      "votes": {
+        "Car": 10
+      },
+      "frames_seen": 10
+    },
+    {
+      "id": 295,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 246
+      },
+      "frames_seen": 246
+    },
+    {
+      "id": 296,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 120
+      },
+      "frames_seen": 120
+    },
+    {
+      "id": 304,
+      "class": "Keke",
+      "votes": {
+        "Truck": 53,
+        "Danfo": 16,
+        "Keke": 104
+      },
+      "frames_seen": 173
+    },
+    {
+      "id": 309,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 6
+      },
+      "frames_seen": 6
+    },
+    {
+      "id": 312,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 19
+      },
+      "frames_seen": 19
+    },
+    {
+      "id": 323,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 190
+      },
+      "frames_seen": 190
+    },
+    {
+      "id": 334,
+      "class": "Keke",
+      "votes": {
+        "Okada": 9,
+        "Car": 9,
+        "Keke": 50,
+        "Truck": 2
+      },
+      "frames_seen": 70
+    },
+    {
+      "id": 341,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 42
+      },
+      "frames_seen": 42
+    },
+    {
+      "id": 346,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 4
+      },
+      "frames_seen": 4
+    },
+    {
+      "id": 347,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 108,
+        "Okada": 12
+      },
+      "frames_seen": 120
+    },
+    {
+      "id": 349,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 151
+      },
+      "frames_seen": 151
+    },
+    {
+      "id": 352,
+      "class": "Truck",
+      "votes": {
+        "Truck": 25,
+        "Keke": 5
+      },
+      "frames_seen": 30
+    },
+    {
+      "id": 353,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 5
+      },
+      "frames_seen": 5
+    },
+    {
+      "id": 355,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 109,
+        "Okada": 53
+      },
+      "frames_seen": 162
+    },
+    {
+      "id": 361,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 4
+      },
+      "frames_seen": 4
+    },
+    {
+      "id": 371,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 113
+      },
+      "frames_seen": 113
+    },
+    {
+      "id": 372,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 1
+      },
+      "frames_seen": 1
+    },
+    {
+      "id": 375,
+      "class": "Truck",
+      "votes": {
+        "Truck": 9
+      },
+      "frames_seen": 9
+    },
+    {
+      "id": 376,
+      "class": "Keke",
+      "votes": {
+        "Keke": 54,
+        "Danfo": 19,
+        "Truck": 9
+      },
+      "frames_seen": 82
+    },
+    {
+      "id": 385,
+      "class": "Okada",
+      "votes": {
+        "Pedestrian": 45,
+        "Okada": 95
+      },
+      "frames_seen": 140
+    },
+    {
+      "id": 387,
+      "class": "Keke",
+      "votes": {
+        "Danfo": 2,
+        "Keke": 3
+      },
+      "frames_seen": 5
+    },
+    {
+      "id": 398,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 54
+      },
+      "frames_seen": 54
+    },
+    {
+      "id": 399,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 116
+      },
+      "frames_seen": 116
+    },
+    {
+      "id": 400,
+      "class": "Truck",
+      "votes": {
+        "Truck": 3
+      },
+      "frames_seen": 3
+    },
+    {
+      "id": 401,
+      "class": "Danfo",
+      "votes": {
+        "Keke": 1,
+        "Danfo": 7
+      },
+      "frames_seen": 8
+    },
+    {
+      "id": 408,
+      "class": "Keke",
+      "votes": {
+        "Truck": 2,
+        "Keke": 10
+      },
+      "frames_seen": 12
+    },
+    {
+      "id": 416,
+      "class": "Danfo",
+      "votes": {
+        "Car": 23,
+        "Danfo": 53
+      },
+      "frames_seen": 76
+    },
+    {
+      "id": 417,
+      "class": "Danfo",
+      "votes": {
+        "Danfo": 2,
+        "Keke": 1
+      },
+      "frames_seen": 3
+    },
+    {
+      "id": 432,
+      "class": "Car",
+      "votes": {
+        "Car": 60
+      },
+      "frames_seen": 60
+    },
+    {
+      "id": 439,
+      "class": "Keke",
+      "votes": {
+        "Keke": 80,
+        "Car": 9
+      },
+      "frames_seen": 89
+    },
+    {
+      "id": 444,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 3
+      },
+      "frames_seen": 3
+    },
+    {
+      "id": 448,
+      "class": "Danfo",
+      "votes": {
+        "Keke": 8,
+        "Car": 4,
+        "Danfo": 69
+      },
+      "frames_seen": 81
+    },
+    {
+      "id": 453,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 83
+      },
+      "frames_seen": 83
+    },
+    {
+      "id": 460,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 1
+      },
+      "frames_seen": 1
+    },
+    {
+      "id": 466,
+      "class": "Truck",
+      "votes": {
+        "Truck": 6,
+        "Danfo": 1
+      },
+      "frames_seen": 7
+    },
+    {
+      "id": 467,
+      "class": "Truck",
+      "votes": {
+        "Truck": 7,
+        "Danfo": 3,
+        "Car": 3
+      },
+      "frames_seen": 13
+    },
+    {
+      "id": 468,
+      "class": "Car",
+      "votes": {
+        "Car": 78
+      },
+      "frames_seen": 78
+    },
+    {
+      "id": 475,
+      "class": "Keke",
+      "votes": {
+        "Keke": 61,
+        "Okada": 1
+      },
+      "frames_seen": 62
+    },
+    {
+      "id": 486,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 16
+      },
+      "frames_seen": 16
+    },
+    {
+      "id": 489,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 8
+      },
+      "frames_seen": 8
+    },
+    {
+      "id": 490,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 3
+      },
+      "frames_seen": 3
+    },
+    {
+      "id": 491,
+      "class": "Truck",
+      "votes": {
+        "Truck": 1,
+        "Danfo": 1
+      },
+      "frames_seen": 2
+    },
+    {
+      "id": 494,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 56
+      },
+      "frames_seen": 56
+    },
+    {
+      "id": 497,
+      "class": "Truck",
+      "votes": {
+        "Truck": 1,
+        "Danfo": 1
+      },
+      "frames_seen": 2
+    },
+    {
+      "id": 500,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 21
+      },
+      "frames_seen": 21
+    },
+    {
+      "id": 501,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 11
+      },
+      "frames_seen": 11
+    },
+    {
+      "id": 504,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 31
+      },
+      "frames_seen": 31
+    },
+    {
+      "id": 511,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 23
+      },
+      "frames_seen": 23
+    },
+    {
+      "id": 524,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 14
+      },
+      "frames_seen": 14
+    },
+    {
+      "id": 533,
+      "class": "Keke",
+      "votes": {
+        "Car": 1,
+        "Keke": 9
+      },
+      "frames_seen": 10
+    },
+    {
+      "id": 534,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 9
+      },
+      "frames_seen": 9
+    },
+    {
+      "id": 536,
+      "class": "Pedestrian",
+      "votes": {
+        "Pedestrian": 2
+      },
+      "frames_seen": 2
+    }
+  ]
+}
