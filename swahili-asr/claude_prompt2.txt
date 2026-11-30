@@ -1,0 +1,24 @@
+Write ONE Python script `make_media.py` in the current directory (do NOT run it, do NOT install anything). Python 3.13; available: pillow, numpy, soundfile, matplotlib; ffmpeg is on PATH. Goal: a polished, feed-friendly LinkedIn video (1080x1080, 30 fps, H.264 yuv420p, AAC audio, faststart) plus a still PNG and a bar chart PNG for a Swahili speech-to-text benchmark. Clean, modern, readable. Under ~300 lines.
+
+INPUTS
+- results/summary.csv: columns include system, n, wer, cer, mean_rtf, pct_empty (wer/cer are fractions, e.g. 0.97).
+- results/examples.json: list of dicts {id, audio, ref, hyps: {system: hyp}, ops: {system: [[op, ref_word, hyp_word], ...]}} with op in equal/sub/del/ins. (If the key names differ slightly, read them defensively: look for "hyps"/"hyp" and "ops"/"alignments".)
+- args: --example-id (default: first example), --systems (comma list, order shown, default "fw-tiny-forced,fw-base-forced,fw-small-forced"), --labels (comma list of display names, same order, default "Whisper tiny,Whisper base,Whisper small"), --chart-systems and --chart-labels (systems/labels for the bar chart, default same as --systems/--labels), --baseline-label (one of chart labels to annotate as "baseline"), --out-video media/swahili_asr_demo.mp4, --out-still media/swahili_asr_still.png, --out-chart media/wer_by_model.png, --title, --subtitle, --credit (default "Audio + text: Google FLEURS sw_ke (CC BY 4.0)"), --repo (default "github.com/VisionX-ai/build-wednesday").
+
+STYLE
+- Background near-black navy #0B1020, panel cards #141B2E with 24px rounded corners, text #F2F4F8, muted #8A93A8, accent teal #2EC4B6, correct words light, substituted words coral #FF6B6B with a subtle coral underline/background pill, deleted reference words shown in the REF line? No: keep the REF line clean white; in each model line show substitutions in coral, insertions in amber #FFB703, and mark deletions as a small grey "▢" or "·" gap placeholder in muted colour. Equal words in #F2F4F8.
+- Fonts: Inter variable at /usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf (use ImageFont.truetype and, if supported, font.set_variation_by_name("Bold"/"SemiBold"/"Regular"), wrapped in try/except), fallback /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf. Min text size 30px for transcript text, titles ~64px.
+- Word-wrap transcripts to the card width; if a model line would exceed 4 wrapped lines, truncate with " …".
+
+VIDEO SEQUENCE (render frames with Pillow, pipe raw RGB frames to ffmpeg via stdin, mux the example clip audio from its wav with -itertsoffset so audio starts when scene 2 starts; pad audio with silence elsewhere using adelay; use -shortest only if safe; simplest robust approach: write frames to a temp mp4 then a second ffmpeg pass combining video + audio with adelay=<ms of scene1>):
+1. Title card, 2.5 s: small accent label "BUILD WEDNESDAY #1", big title (--title, default "Can Whisper hear Swahili?"), subtitle (--subtitle), fade-in.
+2. Transcript scene, duration = audio duration + 1.5 s: top card with a waveform of the clip (numpy downsampled min/max envelope, teal), a moving playhead and elapsed time "0:04 / 0:11"; label "REFERENCE (human transcript)" and the reference text; then one card per system with its display label, its per-clip WER for this clip (compute from ops: (sub+del+ins)/number of ref words, shown as "WER 64%"), and the coloured hypothesis. Reveal model lines progressively: each model card fades in staggered by 0.6 s after the scene starts. Legend row at the bottom: coral = wrong word, amber = extra word, · = missed word.
+3. Results scene, 4.5 s: horizontal bar chart drawn with Pillow (not matplotlib) of corpus WER% for --chart-systems with --chart-labels, bars animate growing over first 1.2 s (ease-out), value labels "97%" at bar end, best (lowest) bar in teal and others in muted slate #3A4560, baseline bar labelled "(baseline)". Caption above: "Word error rate on 100 Swahili clips (lower is better)". Small second line showing CER% for each system in muted text.
+4. End card, 2.5 s: one-line takeaway (--takeaway arg, default ""), credit line, repo line, small "CPU only · faster-whisper / transformers".
+All scenes: 0.3 s crossfade or fade between scenes is nice but optional; at least fade-in each scene.
+
+STILL + CHART
+- --out-still: a 1080x1080 PNG = the transcript scene at its final state (all cards visible, playhead at end) with credit line at the bottom.
+- --out-chart: 1080x1080 PNG of the results scene final state with the title above and credit at the bottom.
+
+Make output dirs. Print paths and final video duration. Use subprocess with check=True.

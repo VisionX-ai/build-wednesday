@@ -1,0 +1,43 @@
+Write these Python scripts in the current directory (do NOT run them, do NOT install anything, do NOT download anything). Python 3.13, CPU only. Available packages: faster-whisper, transformers 5.x, torch (cpu), jiwer, soundfile, librosa, numpy, matplotlib, pillow. Keep each script clean, readable, argparse-driven, under ~200 lines.
+
+DATA LAYOUT (already present):
+- data/raw/data/sw_ke/test.tsv and dev.tsv: Google FLEURS Swahili (Kenya), tab-separated, no header, 7 columns: sentence_id, wav_filename, raw_transcription, normalized_transcription, char_tokens, num_samples, gender.
+- data/test/<wav_filename> and data/dev/<wav_filename>: 16 kHz mono wav.
+- Several rows share the same sentence_id (same sentence, different speakers).
+
+1) common.py
+- `normalize(text)`: lowercase, unicode NFKC, replace any char that is not a letter/digit/apostrophe/space with space (keep digits as-is, but remove thousands separators inside numbers like "30,000"->"30000" and keep decimal points between digits "6.5"), collapse whitespace, strip.
+- `load_manifest(path)` reads a jsonl manifest -> list of dicts.
+- `wer_cer(refs, hyps)` returning corpus WER and CER via jiwer on normalized strings (skip nothing; empty hyp counts as all deletions).
+
+2) prepare.py
+- Build data/test_manifest.jsonl: from test.tsv pick ONE clip per unique sentence_id (first-seen clip with random choice seeded --seed 0), then randomly sample --n 100 of them (seed 0). Each line: {"id", "audio": "data/test/<wav>", "ref": raw_transcription, "sentence_id", "gender", "duration_s"} (duration from num_samples/16000).
+- Build data/train_manifest.jsonl from ALL dev.tsv rows (same fields, audio under data/dev/). Assert no sentence_id overlap with the test manifest.
+- Print counts and total audio minutes for each.
+
+3) eval_fw.py  (faster-whisper zero-shot)
+- args: --manifest, --models (default "tiny,base,small"), --modes (default "auto,forced"), --out results/zeroshot.jsonl, --threads 8.
+- For each model: WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads). For each mode: mode "forced" uses language="sw"; mode "auto" uses language=None and records info.language and info.language_probability. Use beam_size=5, task="transcribe", vad_filter=False, condition_on_previous_text=False. Join segment texts.
+- Time each transcription (wall clock) and record audio duration -> real-time factor.
+- Write one json line per (model, mode, clip): {"system": f"fw-{model}-{mode}", "id", "ref", "hyp", "detected_lang", "lang_prob", "sec", "dur"}. Resume support: skip (system,id) pairs already present in the output file. Flush after each line. Print per-system WER/CER/RTF summary at the end using common.wer_cer.
+
+4) finetune_tiny.py  (light fine-tune of openai/whisper-tiny with transformers on CPU)
+- args: --train data/train_manifest.jsonl, --out models/whisper-tiny-sw-ft, --epochs 3, --lr 1e-5, --batch 8, --freeze-encoder (flag, default on), --max-steps optional, --seed 0.
+- Load WhisperProcessor and WhisperForConditionalGeneration from "openai/whisper-tiny". Set processor tokenizer language="swahili", task="transcribe"; model.generation_config.language="sw", task="transcribe", forced_decoder_ids=None.
+- Labels: tokenizer(raw_transcription).input_ids (the tokenizer with language/task set prepends the prefix tokens); pad with -100; if labels start with decoder_start_token_id strip it (standard HF whisper collator logic). Features: processor.feature_extractor on librosa-loaded 16 kHz audio.
+- Use a plain PyTorch training loop (no Trainer) with AdamW, linear warmup 10% then linear decay, gradient clipping 1.0, torch.set_num_threads(8). Freeze encoder params when flag set. Log step, loss, seconds per step to models/train_log.csv and stdout. Save model + processor to --out at the end.
+
+5) eval_hf.py  (evaluate HF whisper checkpoints with the SAME decoding for a fair before/after comparison)
+- args: --manifest, --model (path or hub id), --system-name, --out results/hf.jsonl, --num-beams 5.
+- WhisperForConditionalGeneration + WhisperProcessor, CPU float32, torch.set_num_threads(8). generate(input_features, language="sw", task="transcribe", num_beams=..., max_new_tokens=225). Batch size 8. Record same json fields as eval_fw.py (detected_lang="sw", lang_prob=null, sec = batch time / batch size). Resume support as in eval_fw. Print WER/CER at end.
+
+6) analyze.py
+- args: --inputs results/zeroshot.jsonl results/hf.jsonl, --out-dir results.
+- Per system: corpus WER, CER (normalized), mean RTF, n clips, % clips where auto mode detected a language other than "sw" (and the top detected languages with counts), and % of hyps that are empty.
+- Write results/summary.csv and results/summary.md (markdown table sorted by WER).
+- Error analysis per system using jiwer.process_words alignments on normalized text: top 25 substitution pairs (ref->hyp) with counts, top 15 deleted ref words, top 15 inserted hyp words -> results/errors_<system>.md.
+- Number analysis: for clips whose ref contains a digit, WER on those clips vs the rest, and count of ref number tokens (digits) that appear exactly in the hyp.
+- Loanword/proper-noun check: tokens in raw_transcription that are capitalised mid-sentence (not first word) are "named"; report per system the % of named tokens (normalised) that appear in the hyp vs % of other tokens that appear in the hyp (bag-of-words recall). Write results/analysis.json with all numbers and results/analysis.md human readable.
+- Also write results/examples.json: for 6 clips chosen as: the 3 clips with the largest WER improvement from "fw-small-forced" vs "fw-tiny-forced" whose ref has 10-20 words, plus 3 random clips (seed 1) with 10-20 words; include id, audio path, ref, and per-system hyp and per-system word-level alignment ops (list of [op, ref_word, hyp_word] with op in equal/sub/del/ins) for systems listed in --example-systems (default "fw-tiny-forced,fw-base-forced,fw-small-forced").
+
+Do not add anything else. Put shared helpers in common.py and import them.
